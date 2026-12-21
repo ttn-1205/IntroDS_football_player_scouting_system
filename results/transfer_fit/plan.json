@@ -1,0 +1,279 @@
+{
+  "input": "iteration_2/fallback.csv",
+  "cohort": "R1 H2",
+  "features": "F2",
+  "cutoff": 6.5,
+  "anchors": [
+    "Boost-1",
+    "Ridge-5"
+  ],
+  "seed": 42,
+  "years": 3,
+  "validation": 2024,
+  "test": 2025,
+  "selection": "Separate best MAE and macro F1 per scheme and family. Break ties by other metric then ID. Refit union of family winners, global Pareto sets, defaults and anchors.",
+  "configs": {
+    "Mean-0": [
+      "Mean",
+      {}
+    ],
+    "Prior-0": [
+      "Prior",
+      {}
+    ],
+    "OLS-0": [
+      "OLS",
+      {}
+    ],
+    "Ridge-0": [
+      "Ridge",
+      {}
+    ],
+    "Ridge-1": [
+      "Ridge",
+      {
+        "alpha": 0.1
+      }
+    ],
+    "Ridge-3": [
+      "Ridge",
+      {
+        "alpha": 10
+      }
+    ],
+    "Ridge-4": [
+      "Ridge",
+      {
+        "alpha": 100
+      }
+    ],
+    "Ridge-5": [
+      "Ridge",
+      {
+        "alpha": 1000
+      }
+    ],
+    "Ridge-6": [
+      "Ridge",
+      {
+        "alpha": 10000
+      }
+    ],
+    "Tree-0": [
+      "Tree",
+      {}
+    ],
+    "Tree-1": [
+      "Tree",
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      }
+    ],
+    "Tree-2": [
+      "Tree",
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 40
+      }
+    ],
+    "Tree-3": [
+      "Tree",
+      {
+        "max_depth": 6,
+        "min_samples_leaf": 10
+      }
+    ],
+    "Tree-4": [
+      "Tree",
+      {
+        "max_depth": 6,
+        "min_samples_leaf": 40
+      }
+    ],
+    "Tree-5": [
+      "Tree",
+      {
+        "max_depth": 12,
+        "min_samples_leaf": 10
+      }
+    ],
+    "Tree-6": [
+      "Tree",
+      {
+        "max_depth": 12,
+        "min_samples_leaf": 40
+      }
+    ],
+    "KNN-0": [
+      "KNN",
+      {}
+    ],
+    "KNN-1": [
+      "KNN",
+      {
+        "n_neighbors": 10,
+        "weights": "uniform"
+      }
+    ],
+    "KNN-2": [
+      "KNN",
+      {
+        "n_neighbors": 10,
+        "weights": "distance"
+      }
+    ],
+    "KNN-3": [
+      "KNN",
+      {
+        "n_neighbors": 40,
+        "weights": "uniform"
+      }
+    ],
+    "KNN-4": [
+      "KNN",
+      {
+        "n_neighbors": 40,
+        "weights": "distance"
+      }
+    ],
+    "KNN-5": [
+      "KNN",
+      {
+        "n_neighbors": 100,
+        "weights": "uniform"
+      }
+    ],
+    "KNN-6": [
+      "KNN",
+      {
+        "n_neighbors": 100,
+        "weights": "distance"
+      }
+    ],
+    "SVR-0": [
+      "SVR",
+      {}
+    ],
+    "SVR-1": [
+      "SVR",
+      {
+        "C": 0.05,
+        "epsilon": 0.1
+      }
+    ],
+    "SVR-2": [
+      "SVR",
+      {
+        "C": 0.05,
+        "epsilon": 0.25
+      }
+    ],
+    "SVR-3": [
+      "SVR",
+      {
+        "C": 0.25,
+        "epsilon": 0.1
+      }
+    ],
+    "SVR-4": [
+      "SVR",
+      {
+        "C": 0.25,
+        "epsilon": 0.25
+      }
+    ],
+    "SVR-6": [
+      "SVR",
+      {
+        "C": 1,
+        "epsilon": 0.25
+      }
+    ],
+    "Forest-0": [
+      "Forest",
+      {}
+    ],
+    "Forest-1": [
+      "Forest",
+      {
+        "min_samples_leaf": 1,
+        "max_features": 0.5
+      }
+    ],
+    "Forest-3": [
+      "Forest",
+      {
+        "min_samples_leaf": 5,
+        "max_features": 0.5
+      }
+    ],
+    "Forest-4": [
+      "Forest",
+      {
+        "min_samples_leaf": 5,
+        "max_features": 1.0
+      }
+    ],
+    "Forest-5": [
+      "Forest",
+      {
+        "min_samples_leaf": 20,
+        "max_features": 0.5
+      }
+    ],
+    "Forest-6": [
+      "Forest",
+      {
+        "min_samples_leaf": 20,
+        "max_features": 1.0
+      }
+    ],
+    "Boost-0": [
+      "Boost",
+      {}
+    ],
+    "Boost-1": [
+      "Boost",
+      {
+        "max_leaf_nodes": 5,
+        "l2_regularization": 1
+      }
+    ],
+    "Boost-2": [
+      "Boost",
+      {
+        "max_leaf_nodes": 5,
+        "l2_regularization": 10
+      }
+    ],
+    "Boost-3": [
+      "Boost",
+      {
+        "max_leaf_nodes": 15,
+        "l2_regularization": 1
+      }
+    ],
+    "Boost-4": [
+      "Boost",
+      {
+        "max_leaf_nodes": 15,
+        "l2_regularization": 10
+      }
+    ],
+    "Boost-5": [
+      "Boost",
+      {
+        "max_leaf_nodes": 31,
+        "l2_regularization": 1
+      }
+    ],
+    "Boost-6": [
+      "Boost",
+      {
+        "max_leaf_nodes": 31,
+        "l2_regularization": 10
+      }
+    ]
+  }
+}
