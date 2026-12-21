@@ -1,4 +1,4 @@
-# Football scouting capstone
+# Group 16 - Football Player Scouting System
 
 We use historical match data to study two recruitment decisions. **Squad gap prediction** ranks positions within a club by whether a recruitment need will be reported. Its unit is a club, season, and position. **Transfer fit prediction** estimates a player's mean rating over the first five rated appearances at the destination, subject to the documented spell and 180-day follow-up rules. It also evaluates a screen that passes a prediction strictly above 6.5.
 
