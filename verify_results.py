@@ -23,6 +23,20 @@ TABLES = {
 }
 
 
+REPORT_TABLES = (
+    ("transfer_fit/extended_validation.csv", "runs/report_analysis/extended_transfer_fit_validation.csv",
+     ("family", "scheme", "extended", "settings"), ("validation",), ("mae", "macro_f1", "auc")),
+    ("transfer_all_appearances/metrics.csv", "runs/transfer_all_appearances/metrics.csv",
+     ("stage", "population", "id", "scheme", "target"), ("n", "tp", "fp", "fn", "tn"),
+     ("mae", "macro_f1", "balanced", "auc")),
+    ("transfer_all_appearances/cohort_summary.csv", "runs/transfer_all_appearances/cohort_summary.csv",
+     ("stage", "population"),
+     ("train", "n", "max_apps", "exactly_five", "incomplete", "first5_pass", "all_pass",
+      "pass_to_fail", "fail_to_pass"),
+     ("median_apps", "first5_sd", "all_sd")),
+)
+
+
 def read_table(path, key):
     with path.open(encoding="utf-8", newline="") as stream:
         reader = csv.DictReader(stream)
@@ -59,10 +73,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("study", choices=(*TABLES, "all"))
     parser.add_argument("output", type=Path)
+    parser.add_argument("--report-checks", action="store_true",
+                        help="Also compare the expanded transfer grid, all-appearance metrics and cohort counts")
     args = parser.parse_args()
+    if args.report_checks and args.study == "squad-gap":
+        parser.error("--report-checks requires transfer-fit results")
     studies = TABLES if args.study == "all" else (args.study,)
     for study in studies:
         for table in TABLES[study]:
+            verify(args.output, *table)
+    if args.report_checks:
+        for table in REPORT_TABLES:
             verify(args.output, *table)
 
 

@@ -1,0 +1,7 @@
+# Archived expanded transfer validation grid on Python 3.12.
+numpy==2.3.4
+pandas==3.0.2
+scikit-learn==1.7.2
+scipy==1.16.2
+joblib==1.5.2
+threadpoolctl==3.6.0

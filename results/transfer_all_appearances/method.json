@@ -1,0 +1,7 @@
+{
+  "target": "Equal average of every observed, eligible destination league rating inside the original 180-day spell window.",
+  "cohort": "Frozen R1/H2, still requiring five eligible ratings under the original T1 availability rules.",
+  "coverage": "New target skips unresolved fixtures after the fifth rating. The matched complete-window subset is also reported.",
+  "settings": "Frozen F2 validation leaders, training-mean baseline, and both schemes for the predeclared five-leaf boosting anchor. No grid retuning.",
+  "cutoff": 6.5
+}

@@ -4,6 +4,17 @@ We use historical match data to study two recruitment decisions. **Squad gap pre
 
 Public reporting measures observed recruitment coverage. The transfer target measures early performance for moves with enough verified follow-up. Both outcomes have limits as measures of a club's underlying recruitment needs or a player's long-term fit. See Sections 5 and 6 of the companion capstone report for the full methods and results.
 
+## Data and study design
+
+The match archive covers 8,907 domestic league fixtures across the Premier League, La Liga, Bundesliga, Serie A, and Ligue 1 from August 2021 to May 2026. It provides lineups, substitutions, ratings, player actions, formations, and coaches.
+
+| Study | How the outcome is built | What the model sees |
+| --- | --- | --- |
+| Squad gap | We consolidate 595 collected recruitment-report rows by club, season, and position. An eligible position without a matching report counts as a negative within a club-season with at least one eligible reported position. | Pre-cutoff lineup and position profiles, recent ratings, and how often ratings fall below the historical positional median. The position prior provides a reference for how far these features improve on historical reporting rates by position. |
+| Transfer fit | We verify 3,381 completed moves before applying the chronological evaluation filters. The primary rating averages the first five eligible rated domestic league appearances in the original destination spell within 180 days. | Pre-arrival player and destination evidence. The feature comparisons test whether adding receiving-role context and incumbent performance helps predict the early rating. |
+
+Both studies evaluate on later seasons. In squad gap, average precision measures the quality of the position ranking, while recall shows how many reported gaps the decision threshold captures. In transfer fit, the rating error evaluates the numeric forecast and macro F1 evaluates the pass/fail screen. The preferred model can therefore depend on how the prediction is used.
+
 ## Report metrics
 
 ### Squad gap prediction
@@ -34,11 +45,16 @@ The main F2 design combines player and destination evidence with the receiving-r
 
 These four fitted models are the leaders under the two validation metrics and weighting schemes. The uniform forest gave the lowest test MAE among these four. The balanced tree gave their highest test macro F1 and rejected 81 low outcomes and 130 high outcomes. See the [validation](results/transfer_fit/validation.csv) and [test](results/transfer_fit/test.csv) tables for the full results. The code and CSVs use I1 for uniform weighting and I2 for balanced weighting. Balanced weighting gives half of the total training weight to outcomes above 6.5 and half to outcomes at or below it.
 
+### All rated appearances within 180 days
+
+The sensitivity analysis compares the primary first-five target with the mean across all eligible rated appearances in the same 180-day window. In the matched test cohort of 584 moves, the median was 14 rated appearances. The number of observed means above 6.5 rose from 407 to 435. In total, 98 moves changed class, with 63 moving above 6.5 and 35 moving to 6.5 or below. Rating standard deviation fell from 0.412 to 0.340. The separate 582-move check excludes the two test moves whose record could be verified through the fifth rating but had unresolved later fixtures. See the [cohort summary](results/transfer_all_appearances/cohort_summary.csv) and the [refitted model comparisons](results/transfer_all_appearances/metrics.csv).
+
 ## Repository layout
 
 | Path | Contents |
 | --- | --- |
 | [code/](code/) | Data preparation, feature engineering, chronological experiments, and shared modelling functions |
+| [analysis/](analysis/) | All-appearance sensitivity, coverage audit, attribution, uncertainty, and figure scripts |
 | [reproduce.py](reproduce.py) | Offline entry point for either study or both |
 | [verify_results.py](verify_results.py) | Compares rerun metrics and counts with the reference CSVs |
 | [results/](results/) | Aggregate tables and search settings from the saved report runs |
@@ -53,11 +69,11 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-reproduction.txt
 ```
 
-The two frozen feature files must be supplied from the original project snapshot. In the original capstone checkout they already sit under +BACKTICK+pipeline_latest/+BACKTICK+, so +BACKTICK+--prepared .+BACKTICK+ works there. In a clone, point +BACKTICK+--prepared+BACKTICK+ at a directory containing the same structure.
+The two frozen feature files must be supplied from the original project snapshot. In the original capstone checkout they already sit under `pipeline_latest/`, so `--prepared .` works there. In a clone, point `--prepared` at a directory containing the same structure.
 
 ```powershell
 .\.venv\Scripts\python.exe reproduce.py all --prepared . --output reproduction-run
 .\.venv\Scripts\python.exe verify_results.py all reproduction-run
 ```
 
-Use `squad-gap` or `transfer-fit` in place of `all` to run one study. Each run starts in a new or empty output directory. The repository includes aggregate results for inspection without the input data. Exact reruns require the same frozen data, which are stored separately. The [reproduction guide](docs/reproduction.md) gives the earlier offline preparation route and the limits of the repository's coverage.
+Use `squad-gap` or `transfer-fit` in place of `all` to run one study. Each run starts in a new or empty output directory. The repository includes aggregate results for inspection without the input data. Exact reruns require the same frozen data, which are stored separately. For the complete report workflow, use the offline snapshot and the launcher's `--report-checks` option. The [reproduction guide](docs/reproduction.md) lists the required inputs, commands, and generated folders. The [all-appearance sensitivity tables](results/transfer_all_appearances/) accompany Section 6B.5.

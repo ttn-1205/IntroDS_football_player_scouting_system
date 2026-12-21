@@ -4,6 +4,7 @@
 !/reproduce.py
 !/verify_results.py
 !/requirements-reproduction.txt
+!/requirements-validation.txt
 !/.gitignore
 
 !/docs/
@@ -30,6 +31,21 @@
 !/code/transfer_iteration_data.py
 !/code/transfer_iteration_models.py
 !/code/transfer_regression.py
+!/code/audit_fotmob_payloads.py
+!/code/build_database_parallel.py
+!/code/gap_diagnostics.py
+!/code/retrain_verified.py
+!/code/run_combined_database.py
+!/code/transfer_check.py
+!/code/transfer_final_check.py
+!/code/transfer_iteration_check.py
+
+!/analysis/
+/analysis/*
+!/analysis/render_figures.py
+!/analysis/run_analysis.py
+!/analysis/squad_gap_coverage_audit.py
+!/analysis/transfer_all_appearances.py
 
 !/results/
 /results/*
@@ -41,7 +57,14 @@
 !/results/squad_gap/feature_controls.csv
 !/results/squad_gap/search_space.json
 !/results/transfer_fit/validation.csv
+!/results/transfer_fit/extended_validation.csv
 !/results/transfer_fit/test.csv
 !/results/transfer_fit/weighting.csv
 !/results/transfer_fit/role_ablation.csv
 !/results/transfer_fit/plan.json
+
+!/results/transfer_all_appearances/
+/results/transfer_all_appearances/*
+!/results/transfer_all_appearances/cohort_summary.csv
+!/results/transfer_all_appearances/method.json
+!/results/transfer_all_appearances/metrics.csv
