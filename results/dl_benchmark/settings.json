@@ -1,0 +1,428 @@
+[
+  {
+    "run": "squad_gap_07_01",
+    "family": "tabpfn",
+    "task": "squad_gap",
+    "implementation": "TabPFNModel",
+    "preset": "compact",
+    "club_ids": false,
+    "seed": 42,
+    "device": "cuda",
+    "test_season": 2025,
+    "scouting_date": "07-01",
+    "label_version": "december",
+    "categorical_features": [
+      "role",
+      "league"
+    ],
+    "numeric_features": [
+      "role_players_900",
+      "recent_role_regulars",
+      "role_players_450",
+      "club_xg_diff_per_game"
+    ],
+    "hyperparameters": {},
+    "selection_metric": "recall_at_3",
+    "rule_regressor": false,
+    "score_is_probability": true,
+    "score_threshold": 0.2277938696209571,
+    "tabpfn_checkpoint": "tabpfn-v2-classifier-finetuned-zk73skhh.ckpt",
+    "decision_rule": "A native classifier produces the positive outcome score. The validation threshold makes the binary decision.",
+    "calibration": {
+      "raw_probabilities": true,
+      "threshold": 0.2277938696209571,
+      "calibration": "Monotone Platt calibration fitted on a separate validation subset",
+      "calibration_fit_counts": [
+        183,
+        41
+      ],
+      "threshold_check_counts": [
+        192,
+        38
+      ],
+      "threshold_check_brier_calibrated": 0.12911160758037563,
+      "threshold_check_brier_raw": 0.1293497085571289
+    },
+    "split_sizes": {
+      "train": 1201,
+      "validation": 454,
+      "final_train": 1655,
+      "test": 675,
+      "validation_candidates": 1056,
+      "test_candidates": 1056
+    },
+    "artifact_reload_verified": true
+  },
+  {
+    "run": "squad_gap_08_01",
+    "family": "tabpfn",
+    "task": "squad_gap",
+    "implementation": "TabPFNModel",
+    "preset": "compact",
+    "club_ids": false,
+    "seed": 42,
+    "device": "cuda",
+    "test_season": 2025,
+    "scouting_date": "08-01",
+    "label_version": "december",
+    "categorical_features": [
+      "role",
+      "league"
+    ],
+    "numeric_features": [
+      "role_players_900",
+      "recent_role_regulars",
+      "role_players_450",
+      "club_xg_diff_per_game"
+    ],
+    "hyperparameters": {},
+    "selection_metric": "recall_at_3",
+    "rule_regressor": false,
+    "score_is_probability": true,
+    "score_threshold": 0.1902223928219579,
+    "tabpfn_checkpoint": "tabpfn-v2-classifier-finetuned-zk73skhh.ckpt",
+    "decision_rule": "A native classifier produces the positive outcome score. The validation threshold makes the binary decision.",
+    "calibration": {
+      "raw_probabilities": true,
+      "threshold": 0.1902223928219579,
+      "calibration": "Monotone Platt calibration fitted on a separate validation subset",
+      "calibration_fit_counts": [
+        167,
+        38
+      ],
+      "threshold_check_counts": [
+        185,
+        31
+      ],
+      "threshold_check_brier_calibrated": 0.11751025530655508,
+      "threshold_check_brier_raw": 0.11916208267211914
+    },
+    "split_sizes": {
+      "train": 1048,
+      "validation": 421,
+      "final_train": 1469,
+      "test": 675,
+      "validation_candidates": 1056,
+      "test_candidates": 1056
+    },
+    "artifact_reload_verified": true
+  },
+  {
+    "run": "transfer_rating",
+    "family": "tabpfn",
+    "task": "transfer_rating",
+    "implementation": "TabPFNModel",
+    "preset": "compact",
+    "club_ids": false,
+    "seed": 42,
+    "device": "cuda",
+    "test_season": 2025,
+    "scouting_date": null,
+    "label_version": null,
+    "categorical_features": [
+      "role",
+      "player_prior_league",
+      "destination_prior_league"
+    ],
+    "numeric_features": [
+      "recent_mean_rating",
+      "prior_rating_role_percentile",
+      "club_possession_pct"
+    ],
+    "hyperparameters": {},
+    "selection_metric": "mae",
+    "rule_regressor": false,
+    "score_is_probability": false,
+    "score_threshold": null,
+    "tabpfn_checkpoint": "tabpfn-v2-regressor.ckpt",
+    "decision_rule": "The regressor predicts the mean destination-club rating on the FotMob scale.",
+    "calibration": null,
+    "split_sizes": {
+      "train": 280,
+      "validation": 55,
+      "final_train": 519,
+      "test": 217,
+      "validation_candidates": 299,
+      "test_candidates": 222
+    },
+    "artifact_reload_verified": true
+  },
+  {
+    "run": "transfer_success",
+    "family": "tabpfn",
+    "task": "transfer_success",
+    "implementation": "TabPFNModel",
+    "preset": "compact",
+    "club_ids": false,
+    "seed": 42,
+    "device": "cuda",
+    "test_season": 2025,
+    "scouting_date": null,
+    "label_version": null,
+    "categorical_features": [
+      "role",
+      "player_prior_league",
+      "destination_prior_league"
+    ],
+    "numeric_features": [
+      "recent_mean_rating",
+      "prior_rating_role_percentile",
+      "club_possession_pct"
+    ],
+    "hyperparameters": {},
+    "selection_metric": "average_precision",
+    "rule_regressor": false,
+    "score_is_probability": true,
+    "score_threshold": 0.14030946791172028,
+    "tabpfn_checkpoint": "tabpfn-v2-classifier-finetuned-zk73skhh.ckpt",
+    "decision_rule": "A native classifier produces the positive outcome score. The validation threshold makes the binary decision.",
+    "calibration": {
+      "raw_probabilities": true,
+      "threshold": 0.14030946791172028,
+      "calibration": "Not selected because the validation calibration and threshold subsets lack class support",
+      "calibration_fit_counts": [
+        22,
+        4
+      ],
+      "threshold_check_counts": [
+        24,
+        5
+      ]
+    },
+    "split_sizes": {
+      "train": 280,
+      "validation": 55,
+      "final_train": 519,
+      "test": 217,
+      "validation_candidates": 299,
+      "test_candidates": 222
+    },
+    "artifact_reload_verified": true
+  },
+  {
+    "run": "squad_gap_07_01",
+    "family": "tab_transformer",
+    "task": "squad_gap",
+    "implementation": "TabTransformerModel",
+    "preset": "compact",
+    "club_ids": false,
+    "seed": 42,
+    "device": "cuda",
+    "test_season": 2025,
+    "scouting_date": "07-01",
+    "label_version": "december",
+    "categorical_features": [
+      "role",
+      "league"
+    ],
+    "numeric_features": [
+      "role_players_900",
+      "recent_role_regulars",
+      "role_players_450",
+      "club_xg_diff_per_game"
+    ],
+    "hyperparameters": {
+      "width": 32,
+      "layers": 2,
+      "dropout": 0.22,
+      "lr": 0.0008,
+      "epochs": 55
+    },
+    "selection_metric": "recall_at_3",
+    "rule_regressor": false,
+    "score_is_probability": true,
+    "score_threshold": 0.1525994789595589,
+    "tabpfn_checkpoint": null,
+    "decision_rule": "A native classifier produces the positive outcome score. The validation threshold makes the binary decision.",
+    "calibration": {
+      "raw_probabilities": true,
+      "threshold": 0.1525994789595589,
+      "calibration": "Monotone Platt calibration fitted on a separate validation subset",
+      "calibration_fit_counts": [
+        183,
+        41
+      ],
+      "threshold_check_counts": [
+        192,
+        38
+      ],
+      "threshold_check_brier_calibrated": 0.1318567733506061,
+      "threshold_check_brier_raw": 0.14356762170791626
+    },
+    "split_sizes": {
+      "train": 1201,
+      "validation": 454,
+      "final_train": 1655,
+      "test": 675,
+      "validation_candidates": 1056,
+      "test_candidates": 1056
+    },
+    "artifact_reload_verified": true
+  },
+  {
+    "run": "squad_gap_08_01",
+    "family": "tab_transformer",
+    "task": "squad_gap",
+    "implementation": "TabTransformerModel",
+    "preset": "compact",
+    "club_ids": false,
+    "seed": 42,
+    "device": "cuda",
+    "test_season": 2025,
+    "scouting_date": "08-01",
+    "label_version": "december",
+    "categorical_features": [
+      "role",
+      "league"
+    ],
+    "numeric_features": [
+      "role_players_900",
+      "recent_role_regulars",
+      "role_players_450",
+      "club_xg_diff_per_game"
+    ],
+    "hyperparameters": {
+      "width": 16,
+      "layers": 2,
+      "dropout": 0.3,
+      "lr": 0.0008,
+      "epochs": 45,
+      "balanced": true
+    },
+    "selection_metric": "recall_at_3",
+    "rule_regressor": false,
+    "score_is_probability": true,
+    "score_threshold": 0.1711747868874869,
+    "tabpfn_checkpoint": null,
+    "decision_rule": "A native classifier produces the positive outcome score. The validation threshold makes the binary decision.",
+    "calibration": {
+      "raw_probabilities": true,
+      "threshold": 0.1711747868874869,
+      "calibration": "Monotone Platt calibration fitted on a separate validation subset",
+      "calibration_fit_counts": [
+        167,
+        38
+      ],
+      "threshold_check_counts": [
+        185,
+        31
+      ],
+      "threshold_check_brier_calibrated": 0.1174348716738111,
+      "threshold_check_brier_raw": 0.20868223905563354
+    },
+    "split_sizes": {
+      "train": 1048,
+      "validation": 421,
+      "final_train": 1469,
+      "test": 675,
+      "validation_candidates": 1056,
+      "test_candidates": 1056
+    },
+    "artifact_reload_verified": true
+  },
+  {
+    "run": "transfer_rating",
+    "family": "tab_transformer",
+    "task": "transfer_rating",
+    "implementation": "TabTransformerModel",
+    "preset": "compact",
+    "club_ids": false,
+    "seed": 42,
+    "device": "cuda",
+    "test_season": 2025,
+    "scouting_date": null,
+    "label_version": null,
+    "categorical_features": [
+      "role",
+      "player_prior_league",
+      "destination_prior_league"
+    ],
+    "numeric_features": [
+      "recent_mean_rating",
+      "prior_rating_role_percentile",
+      "club_possession_pct"
+    ],
+    "hyperparameters": {
+      "width": 32,
+      "layers": 2,
+      "dropout": 0.22,
+      "lr": 0.0008,
+      "epochs": 55
+    },
+    "selection_metric": "mae",
+    "rule_regressor": false,
+    "score_is_probability": false,
+    "score_threshold": null,
+    "tabpfn_checkpoint": null,
+    "decision_rule": "The regressor predicts the mean destination-club rating on the FotMob scale.",
+    "calibration": null,
+    "split_sizes": {
+      "train": 280,
+      "validation": 55,
+      "final_train": 519,
+      "test": 217,
+      "validation_candidates": 299,
+      "test_candidates": 222
+    },
+    "artifact_reload_verified": true
+  },
+  {
+    "run": "transfer_success",
+    "family": "tab_transformer",
+    "task": "transfer_success",
+    "implementation": "TabTransformerModel",
+    "preset": "compact",
+    "club_ids": false,
+    "seed": 42,
+    "device": "cuda",
+    "test_season": 2025,
+    "scouting_date": null,
+    "label_version": null,
+    "categorical_features": [
+      "role",
+      "player_prior_league",
+      "destination_prior_league"
+    ],
+    "numeric_features": [
+      "recent_mean_rating",
+      "prior_rating_role_percentile",
+      "club_possession_pct"
+    ],
+    "hyperparameters": {
+      "width": 16,
+      "layers": 2,
+      "dropout": 0.3,
+      "lr": 0.0008,
+      "epochs": 45,
+      "balanced": true
+    },
+    "selection_metric": "average_precision",
+    "rule_regressor": false,
+    "score_is_probability": true,
+    "score_threshold": 0.8028916716575623,
+    "tabpfn_checkpoint": null,
+    "decision_rule": "A native classifier produces the positive outcome score. The validation threshold makes the binary decision.",
+    "calibration": {
+      "raw_probabilities": true,
+      "threshold": 0.8028916716575623,
+      "calibration": "Not selected because the validation calibration and threshold subsets lack class support",
+      "calibration_fit_counts": [
+        22,
+        4
+      ],
+      "threshold_check_counts": [
+        24,
+        5
+      ]
+    },
+    "split_sizes": {
+      "train": 280,
+      "validation": 55,
+      "final_train": 519,
+      "test": 217,
+      "validation_candidates": 299,
+      "test_candidates": 222
+    },
+    "artifact_reload_verified": true
+  }
+]

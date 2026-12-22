@@ -68,3 +68,20 @@
 !/results/transfer_all_appearances/cohort_summary.csv
 !/results/transfer_all_appearances/method.json
 !/results/transfer_all_appearances/metrics.csv
+
+# Compact benchmark source and aggregate reference results.
+!/requirements-dl-benchmark.txt
+!/dl_benchmark/
+/dl_benchmark/*
+!/dl_benchmark/__init__.py
+!/dl_benchmark/inputs.py
+!/dl_benchmark/benchmark.py
+!/dl_benchmark/families.py
+!/dl_benchmark/train.py
+!/dl_benchmark/tab_transformer.py
+!/results/dl_benchmark/
+/results/dl_benchmark/*
+!/results/dl_benchmark/leaderboard.csv
+!/results/dl_benchmark/split_summary.csv
+!/results/dl_benchmark/settings.json
+!/results/dl_benchmark/environment.json

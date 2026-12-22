@@ -1,0 +1,21 @@
+{
+  "python": "3.13.9",
+  "os": "Windows",
+  "architecture": "AMD64",
+  "cuda_available": true,
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "torch_cuda": "12.8",
+  "packages": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scipy": "1.18.0",
+    "scikit-learn": "1.8.0",
+    "joblib": "1.5.2",
+    "pyarrow": "21.0.0",
+    "catboost": "1.2.10",
+    "lightgbm": "4.7.0",
+    "xgboost": "3.4.1",
+    "torch": "2.9.1+cu128",
+    "tabpfn": "9.0.0"
+  }
+}

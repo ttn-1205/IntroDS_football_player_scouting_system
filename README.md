@@ -49,18 +49,36 @@ These four fitted models are the leaders under the two validation metrics and we
 
 The sensitivity analysis compares the primary first-five target with the mean across all eligible rated appearances in the same 180-day window. In the matched test cohort of 584 moves, the median was 14 rated appearances. The number of observed means above 6.5 rose from 407 to 435. In total, 98 moves changed class, with 63 moving above 6.5 and 35 moving to 6.5 or below. Rating standard deviation fell from 0.412 to 0.340. The separate 582-move check excludes the two test moves whose record could be verified through the fifth rating but had unresolved later fixtures. See the [cohort summary](results/transfer_all_appearances/cohort_summary.csv) and the [refitted model comparisons](results/transfer_all_appearances/metrics.csv).
 
+### TabPFN v2 and TabTransformer
+
+The compact-feature benchmark tests a pretrained TabPFN v2 on labelled historical rows supplied as inference context and a supervised TabTransformer that learns categorical interactions from the scouting data. Each task uses 2024/25 validation for model settings and decision cutoffs, then scores the 2025/26 test. TabPFN uses fixed v2 checkpoints and four ensemble members. TabTransformer searches embedding width, attention depth, dropout, learning rate and epochs. See the [saved settings](results/dl_benchmark/settings.json) and [recorded environment](results/dl_benchmark/environment.json).
+
+| Task and test metric | Test cases | Role and league baseline | TabPFN v2 | TabTransformer | Best conventional test score |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Squad gap, 1 July, mean club-season recall@3 ↑ | 675 | 0.6540 | 0.6709 | 0.5692 | Lasso, 0.6850 |
+| Squad gap, 1 August, mean club-season recall@3 ↑ | 675 | 0.6466 | 0.6638 | 0.6264 | Ridge, 0.6724 |
+| Transfer rating, MAE ↓ | 217 | 0.2484 | 0.2341 | 0.2488 | OLS, 0.2312 |
+| Transfer non-success, AP ↑ | 217 | 0.2531 | 0.3420 | 0.3677 | SVR, 0.3808 |
+
+TabPFN improved shortlist recall over the role and league baseline at both scouting dates. TabTransformer's strongest comparison was ranking transfer non-successes. Conventional models retained the highest test score on the primary metric of each task.
+
+Squad-gap rankings include 1,056 candidate roles at each date and average recall across club-seasons with at least one reported gap. Transfer ratings average locally observed league ratings for stints with at least five observed appearances. Of the 217 stints, 214 are open or extend beyond the local fixture calendar and 33 have an observed mean at or below 6.5. The compact transfer classifier estimates that risk directly. These outcomes, cohorts and ranking measures differ from the report's 370-case squad-gap comparison and its 584-move first-five-rating experiment. The compact runs are retrospective because feature exploration included the 2025/26 cohort.
+
+The [full compact leaderboard](results/dl_benchmark/leaderboard.csv) includes the baseline and conventional ML comparisons. The [split counts](results/dl_benchmark/split_summary.csv) record the labelled rows used at each stage.
+
 ## Repository layout
 
 | Path | Contents |
 | --- | --- |
 | [code/](code/) | Data preparation, feature engineering, chronological experiments, and shared modelling functions |
 | [analysis/](analysis/) | All-appearance sensitivity, coverage audit, attribution, uncertainty, and figure scripts |
+| [dl_benchmark/](dl_benchmark/) | Compact benchmark runner, split and scoring code, and both tabular transformers |
 | [reproduce.py](reproduce.py) | Offline entry point for either study or both |
 | [verify_results.py](verify_results.py) | Compares rerun metrics and counts with the reference CSVs |
 | [results/](results/) | Aggregate tables and search settings from the saved report runs |
 | [docs/reproduction.md](docs/reproduction.md) | Required inputs, output paths, and table provenance |
 
-## Reproduce the runs
+## Reproduce the report experiments
 
 Use Python 3.13 and install the pinned model dependencies. From the repository root on Windows PowerShell:
 
@@ -77,3 +95,30 @@ The two frozen feature files must be supplied from the original project snapshot
 ```
 
 Use `squad-gap` or `transfer-fit` in place of `all` to run one study. Each run starts in a new or empty output directory. The repository includes aggregate results for inspection without the input data. Exact reruns require the same frozen data, which are stored separately. For the complete report workflow, use the offline snapshot and the launcher's `--report-checks` option. The [reproduction guide](docs/reproduction.md) lists the required inputs, commands, and generated folders. The [all-appearance sensitivity tables](results/transfer_all_appearances/) accompany Section 6B.5.
+
+## Reproduce the compact benchmark
+
+Use a separate Python 3.13 environment for the compact benchmark. Its versions are pinned in [requirements-dl-benchmark.txt](requirements-dl-benchmark.txt). The saved DL runs used CUDA 12.8. For the matching CUDA build of PyTorch, install it before the requirements.
+
+### Local inputs
+
+Point `--prepared` to the root of the frozen compact feature snapshots. In the capstone workspace this is `..\additional_DL_models\models\data` relative to `pipeline_latest`. The documented run requires `december_07-01/squad.parquet`, `december_08-01/squad.parquet`, and `december_07-01/transfer.parquet`. Transfer runs once, using the first requested scouting date's snapshot. Code and aggregate metrics are available in the Git checkout. Feature snapshots and TabPFN checkpoints are local inputs supplied by the original experiment folder or an equivalent copy.
+
+Use the [official v2 classifier](https://huggingface.co/Prior-Labs/TabPFN-v2-clf) and [v2 regressor](https://huggingface.co/Prior-Labs/TabPFN-v2-reg) checkpoints recorded in the saved settings. The explicit paths below select the same checkpoint files as the archived runs.
+
+```powershell
+py -3.13 -m venv .venv-dl
+.\.venv-dl\Scripts\python.exe -m pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cu128
+.\.venv-dl\Scripts\python.exe -m pip install -r requirements-dl-benchmark.txt
+
+$benchmarkSource = '..\additional_DL_models\models'
+.\.venv-dl\Scripts\python.exe -m dl_benchmark.train `
+  --prepared "$benchmarkSource\data" `
+  --output .\reproduction-dl `
+  --tabpfn-classifier "$benchmarkSource\tabpfn\checkpoints\tabpfn-v2-classifier-finetuned-zk73skhh.ckpt" `
+  --tabpfn-regressor "$benchmarkSource\tabpfn\checkpoints\tabpfn-v2-regressor.ckpt"
+```
+
+In a clone, set `$benchmarkSource` to the directory holding your copy of the snapshots and checkpoints. Run from the directory containing this README. The launcher defaults to TabPFN and TabTransformer, both squad-gap cutoffs, transfer rating, and transfer non-success, using the compact feature preset, seed 42 and up to three validation candidates. It selects CUDA when available. Use CUDA for the full TabPFN benchmark because both squad-gap refits exceed the library's default CPU row limit. A smaller CPU run uses `--device cpu --models tab_transformer baseline_context --tasks squad_gap --scout-dates 07-01` and needs no TabPFN checkpoint.
+
+The output path must be new. Each model and task writes settings, a validation search, held-out metrics, predictions and the fitted artifact there. `leaderboard.csv` and `split_summary.csv` summarize the run. For the full compact comparison, add the remaining model IDs with `--models` and install the optional CatBoost and XGBoost versions listed in the requirements file. The published scores came from the recorded CUDA environment. CPU or library-version changes can affect exact scores.

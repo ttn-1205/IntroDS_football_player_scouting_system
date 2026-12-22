@@ -1,0 +1,13 @@
+# Compact benchmark environment (Python 3.13). Install in its own venv.
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.18.0
+scikit-learn==1.8.0
+joblib==1.5.2
+pyarrow==21.0.0
+torch==2.9.1
+tabpfn==9.0.0
+lightgbm==4.7.0
+
+# Optional for rerunning the corresponding conventional families.
+# catboost==1.2.10, xgboost==3.4.1
